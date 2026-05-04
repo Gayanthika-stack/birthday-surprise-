@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secure System</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff99;
+  font-family: monospace;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Screen text */
+#screen {
+  padding: 20px;
+  white-space: pre-line;
+  font-size: 22px;
+}
+
+#stage {
+  font-size: 20px;
+}
+
+button {
+  background: black;
+  color: #00ff99;
+  border: 2px solid #00ff99;
+  padding: 12px 20px;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.moveBtn {
+  position: absolute;
+}
+
+/* Chat */
+.chat {
+  text-align: left;
+  padding: 20px;
+}
+.msg {
+  margin: 10px;
+}
+
+/* Final */
+.big { font-size: 40px; }
+
+#final {
+  display: none;
+  padding: 30px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* CONFETTI IMPROVED */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen"></div>
+<div id="stage"></div>
+
+<div id="final">
+<h1 class="big">?? HAPPY BIRTHDAY SUDHARSON </h1>
+
+<p>Hi da anna,</p>
+<p>Wish you many more happy returns of the day </p>
+
+<p>Nan yaarukum ippadi lam wish pannadhu illa idhu just oru try </p>
+<p>Summa message la sollradhukku konjam different ah panna try panninen</p>
+
+<p>Unnaga maari nan oru expert coder kidayadhu,<br>
+aana ennaku therinjadhu la idhu oru small effort </p>
+
+<p><b>ONCE AGAIN HAPPY BIRTHDAY DA ANNA </b></p>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3"></audio>
+
+<script>
+let screen = document.getElementById("screen");
+let stageDiv = document.getElementById("stage");
+let stage = 1;
+
+/* typing */
+function typeText(text, cb){
+  let i=0;
+  let int=setInterval(()=>{
+    screen.innerHTML += text[i];
+    window.scrollTo(0,document.body.scrollHeight);
+    i++;
+    if(i>=text.length){
+      clearInterval(int);
+      screen.innerHTML+="\n";
+      if(cb) cb();
+    }
+  },25);
+}
+
+function next(){ stage++; load(); }
+
+function load(){
+  stageDiv.innerHTML="";
+
+  if(stage===1){
+    screen.innerHTML="";
+    typeText("Initializing...\nUser: Sudharson detected ??\n", ()=>{
+      stageDiv.innerHTML=`<button onclick="next()">Continue</button>`;
+    });
+  }
+
+  else if(stage===2){
+    stageDiv.innerHTML=`
+    <p>Verify Identity</p>
+    <button onclick="fail()">I am human</button>
+    `;
+  }
+
+  else if(stage===3){
+    stageDiv.innerHTML=`
+    <p>Nickname?</p>
+    <button onclick="correct()">Dei anna</button>
+    <button onclick="wrong()">Bro</button>
+    `;
+  }
+
+  else if(stage===4){
+    stageDiv.innerHTML=`
+    <p>Enter Password:</p>
+    <input id="pass" placeholder="hint: food"><br><br>
+    <button onclick="checkPass()">Submit</button>
+    `;
+  }
+
+  else if(stage===5){
+    screen.innerHTML="";
+    stageDiv.innerHTML=`
+    <div class="chat">
+      <div class="msg">Friend: Dei anna where are you?</div>
+      <div class="msg">You: Wait da something weird happening</div>
+      <div class="msg">Friend: ??</div>
+    </div>
+    <button onclick="next()">Continue</button>
+    `;
+  }
+
+  else if(stage===6){
+    stageDiv.innerHTML=`
+    <p>Catch correct button ??</p>
+    <button class="moveBtn" onclick="next()">CLICK ME</button>
+    `;
+    moveBtn();
+  }
+
+  else if(stage===7){
+    screen.innerHTML="";
+    typeText("Loading memories...\nFirst laugh ??\nFirst fight ??\nBest moments ??\n");
+    setTimeout(next,2000);
+  }
+
+  else if(stage===8){
+    screen.innerHTML="?? SYSTEM COMPROMISED...\nShutting down...";
+    setTimeout(()=>{
+      screen.innerHTML="";
+      setTimeout(next,2000);
+    },2000);
+  }
+
+  else if(stage===9){
+    screen.style.display="none";
+    stageDiv.style.display="none";
+    document.getElementById("final").style.display="block";
+    document.getElementById("music").play();
+    confettiBurst();
+  }
+}
+
+function fail(){
+  typeText("Access Denied ?\n");
+  setTimeout(next,1000);
+}
+
+function correct(){
+  typeText("Correct ??\n");
+  setTimeout(next,1000);
+}
+
+function wrong(){
+  typeText("Wrong ?\n");
+}
+
+function checkPass(){
+  let p=document.getElementById("pass").value.toLowerCase();
+  if(p==="dosa"){
+    correct();
+  } else {
+    typeText("Wrong password ??\n");
+  }
+}
+
+/* slow moving button */
+function moveBtn(){
+  let btn=document.querySelector(".moveBtn");
+  setInterval(()=>{
+    btn.style.top=Math.random()*70+"vh";
+    btn.style.left=Math.random()*70+"vw";
+  },2000);
+}
+
+/* IMPROVED CONFETTI */
+function confettiBurst(){
+  let colors = ["#00ff99", "#ff4d4d", "#ffff66", "#66ccff", "#ff66cc"];
+
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+load();
+</script>
+
+</body>
+</html>
